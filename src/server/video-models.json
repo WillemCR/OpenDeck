@@ -1,0 +1,3663 @@
+[
+ {
+  "id": "cinematic_studio_3_0",
+  "name": "Cinema Studio Video 3.0",
+  "provider": "Higgsfield",
+  "description": "Most advanced cinema-grade model",
+  "durationRange": {
+   "min": 4,
+   "max": 15
+  },
+  "aspectRatios": [
+   "auto",
+   "21:9",
+   "16:9",
+   "4:3",
+   "1:1",
+   "3:4",
+   "9:16"
+  ],
+  "roles": [
+   "image",
+   "start_image",
+   "end_image"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution (higher = more credits)",
+    "options": [
+     "480p",
+     "720p",
+     "1080p",
+     "4k"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "genre",
+    "type": "string",
+    "description": "Cinematic genre hint",
+    "options": [
+     "auto",
+     "action",
+     "horror",
+     "comedy",
+     "noir",
+     "drama",
+     "epic"
+    ],
+    "default": "auto"
+   },
+   {
+    "name": "generate_audio",
+    "type": "bool",
+    "description": "Generate audio for the video.",
+    "default": false
+   }
+  ],
+  "tags": [
+   "cinematic",
+   "premium",
+   "advanced",
+   "sota",
+   "film",
+   "best-quality"
+  ]
+ },
+ {
+  "id": "cinematic_studio_video",
+  "name": "Cinema Studio Video",
+  "provider": "Higgsfield",
+  "description": "Solid cinematic, dramatic compositions",
+  "durations": [
+   5,
+   10
+  ],
+  "aspectRatios": [
+   "1:1",
+   "4:3",
+   "3:4",
+   "16:9",
+   "9:16"
+  ],
+  "roles": [
+   "image",
+   "start_image",
+   "end_image"
+  ],
+  "params": [
+   {
+    "name": "slow_motion",
+    "type": "bool",
+    "description": "Enable slow motion effect",
+    "default": false
+   },
+   {
+    "name": "sound",
+    "type": "bool",
+    "description": "Enable sound generation",
+    "default": true
+   }
+  ],
+  "tags": [
+   "cinematic",
+   "dramatic",
+   "compositions",
+   "sound",
+   "slow-motion"
+  ]
+ },
+ {
+  "id": "cinematic_studio_video_v2",
+  "name": "Cinema Studio Video",
+  "provider": "Higgsfield",
+  "description": "Refined cinematic camera and color, genre control",
+  "durationRange": {
+   "min": 3,
+   "max": 12
+  },
+  "aspectRatios": [
+   "1:1",
+   "4:3",
+   "3:4",
+   "16:9",
+   "9:16"
+  ],
+  "roles": [
+   "image",
+   "start_image",
+   "end_image"
+  ],
+  "params": [
+   {
+    "name": "genre",
+    "type": "string",
+    "description": "Video genre/style",
+    "options": [
+     "auto",
+     "action",
+     "horror",
+     "comedy",
+     "western",
+     "suspense",
+     "intimate",
+     "spectacle"
+    ],
+    "default": "auto"
+   },
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "Quality mode: pro or standard",
+    "options": [
+     "pro",
+     "std"
+    ],
+    "default": "std"
+   },
+   {
+    "name": "sound",
+    "type": "string",
+    "description": "Generate audio. Use 'off' for a silent video.",
+    "options": [
+     "on",
+     "off"
+    ],
+    "default": "on"
+   },
+   {
+    "name": "speedramp",
+    "type": "string",
+    "description": "Speed-ramp time effect (slowmo, speedup, etc.).",
+    "options": [
+     "auto",
+     "custom",
+     "linear",
+     "slowmo",
+     "speedup",
+     "impact"
+    ],
+    "default": "auto"
+   },
+   {
+    "name": "multi_shots",
+    "type": "bool",
+    "description": "Split the video into multiple shots driven by multi_prompt.",
+    "default": false
+   },
+   {
+    "name": "multi_shot_mode",
+    "type": "string",
+    "description": "'auto' lets the model plan shots; 'custom' uses the given multi_prompt.",
+    "options": [
+     "auto",
+     "custom"
+    ],
+    "default": "custom"
+   },
+   {
+    "name": "cfg_scale",
+    "type": "number",
+    "description": "Prompt adherence strength (0-1).",
+    "default": 0.5,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "preset_id",
+    "type": "string",
+    "description": "Existing legacy preset ID. Do not pass get_presets catalog IDs here."
+   }
+  ],
+  "tags": [
+   "cinematic",
+   "camera",
+   "color",
+   "genre",
+   "refined"
+  ]
+ },
+ {
+  "id": "marketing_studio_video",
+  "name": "Marketing Studio",
+  "provider": "Higgsfield",
+  "description": "One-click product ads, TikTok/Reels ready",
+  "durationRange": {
+   "min": 12,
+   "max": 15
+  },
+  "aspectRatios": [
+   "auto",
+   "21:9",
+   "16:9",
+   "4:3",
+   "1:1",
+   "3:4",
+   "9:16"
+  ],
+  "roles": [
+   "image",
+   "start_image",
+   "end_image"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Video resolution",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "generate_audio",
+    "type": "bool",
+    "description": "Generate audio for the video",
+    "default": true
+   },
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "Marketing video mode slug — the creative format/style. Use a previously selected mode slug or a slug from a currently available catalog confirmed compatible with this model. Do not substitute a preset"
+   },
+   {
+    "name": "folder_id",
+    "type": "string",
+    "description": "Marketing project / folder id"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "description": "Optional explicit output width"
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "description": "Optional explicit output height"
+   },
+   {
+    "name": "avatar_ids",
+    "type": "string_array",
+    "description": "Avatar ids as a plain UUID array (like `product_ids`) — the server resolves preset vs custom for you, so you don't pass { id, type }. Preferred for a single avatar: `avatar_ids: ['<uuid>']`. Max 1. Pa",
+    "max": 1
+   },
+   {
+    "name": "product_ids",
+    "type": "string_array",
+    "description": "Product ids. Field name is `product_ids` (plural array of UUID strings). Do NOT use `product_id` (singular) — the server only accepts `product_ids`. For a single product pass `product_ids: ['<uuid>']`"
+   },
+   {
+    "name": "assets",
+    "type": "string_array",
+    "description": "Optional backend asset ids"
+   },
+   {
+    "name": "hook_id",
+    "type": "string",
+    "description": "Optional Marketing Studio Setup hook id (the 'what' — attention-grabbing mechanic, e.g. 'Object flies into frame'). Use a previously selected hook id from a catalog confirmed compatible with this mode"
+   },
+   {
+    "name": "setting_id",
+    "type": "string",
+    "description": "Optional Marketing Studio Setup setting id (the 'where' — location/vibe, e.g. 'Sunlit kitchen, morning light'). Use a previously selected setting id from a catalog confirmed compatible with this model"
+   },
+   {
+    "name": "ad_reference_id",
+    "type": "string",
+    "description": "Optional ad reference id. When set, the new marketing video follows the analyzed scenario of an existing reference video (scene composition, pacing, hook, narration) instead of inventing a structure f"
+   }
+  ],
+  "tags": [
+   "marketing",
+   "ugc",
+   "ads",
+   "tiktok",
+   "reels",
+   "product",
+   "social-media"
+  ]
+ },
+ {
+  "id": "higgsfield_preset",
+  "name": "Higgsfield Preset",
+  "provider": "Higgsfield",
+  "description": "Legacy image-to-video generation for an existing preset ID. Browse new Viral presets with get_presets and execute them with execute_preset",
+  "aspectRatios": [
+   "16:9",
+   "9:16",
+   "1:1"
+  ],
+  "roles": [
+   "image"
+  ],
+  "params": [
+   {
+    "name": "folder_id",
+    "type": "string"
+   },
+   {
+    "name": "preset_id",
+    "type": "string",
+    "description": "Existing legacy preset ID from a prior selection or recommendation. Do not pass get_presets catalog IDs here."
+   }
+  ],
+  "tags": [
+   "preset",
+   "image-to-video",
+   "viral",
+   "template"
+  ]
+ },
+ {
+  "id": "flux_3_video",
+  "name": "FLUX 3 Video",
+  "provider": "Black Forest Labs",
+  "description": "Text-to-video, multi-frame image-to-video, and video continuation with synchronized audio",
+  "aspectRatios": [
+   "auto",
+   "21:9",
+   "2:1",
+   "16:9",
+   "4:3",
+   "1:1",
+   "3:4",
+   "9:16"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "image_references",
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in whole seconds (5-20). Whole number.",
+    "default": 5,
+    "min": 5,
+    "max": 20
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 720p, 1080p, 2K, or 4K.",
+    "options": [
+     "720p",
+     "1080p",
+     "2k",
+     "4k"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "generate_audio",
+    "type": "bool",
+    "description": "Generate synchronized speech, effects, and ambience.",
+    "default": true
+   }
+  ],
+  "tags": [
+   "text-to-video",
+   "image-to-video",
+   "video-continuation",
+   "audio",
+   "start-frame",
+   "end-frame",
+   "storyboard",
+   "1080p",
+   "2k",
+   "4k"
+  ]
+ },
+ {
+  "id": "flux_3_video_edit",
+  "name": "FLUX 3 Video Edit",
+  "provider": "Black Forest Labs",
+  "description": "Edit a video with a text prompt. Uses the first 15 seconds at most; costs 1 credit per second of the processed clip.",
+  "aspectRatios": [],
+  "roles": [
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "folder_id",
+    "type": "string",
+    "description": "Optional folder to place the generated output in."
+   }
+  ],
+  "tags": [
+   "video-to-video",
+   "video-editing"
+  ]
+ },
+ {
+  "id": "grok_video_v15",
+  "name": "Grok Video 1.5",
+  "provider": "xAI",
+  "description": "Multimodal video generation from text, a start image, or image and audio references",
+  "aspectRatios": [],
+  "roles": [
+   "start_image",
+   "image_references",
+   "audio_references"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (2-15). Whole number.",
+    "default": 5,
+    "min": 2,
+    "max": 15
+   }
+  ],
+  "tags": [
+   "audio",
+   "cinematic",
+   "text-to-video",
+   "image-to-video",
+   "reference",
+   "audio-reference",
+   "start-frame",
+   "physics",
+   "camera-motion",
+   "preview"
+  ]
+ },
+ {
+  "id": "grok_video_v15_lite",
+  "name": "Grok Imagine Video 1.5 Lite",
+  "provider": "xAI",
+  "description": "Fast text and first-frame image-to-video generation, up to 1080p (upscaled)",
+  "aspectRatios": [
+   "auto",
+   "16:9",
+   "9:16",
+   "4:3",
+   "3:4",
+   "1:1",
+   "3:2",
+   "2:3"
+  ],
+  "roles": [
+   "start_image"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution. 1080p is upscaled from 720p.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (1-15). Whole number.",
+    "default": 5,
+    "min": 1,
+    "max": 15
+   }
+  ],
+  "tags": [
+   "audio",
+   "fast",
+   "lite",
+   "text-to-video",
+   "image-to-video",
+   "start-frame"
+  ]
+ },
+ {
+  "id": "video_background_remover",
+  "name": "Video Background Remover",
+  "provider": "",
+  "description": "",
+  "aspectRatios": [],
+  "roles": [
+   "video_references"
+  ],
+  "params": [],
+  "tags": []
+ },
+ {
+  "id": "voice_change",
+  "name": "voice_change",
+  "provider": "",
+  "description": "",
+  "aspectRatios": [],
+  "roles": [
+   "input_video"
+  ],
+  "params": [
+   {
+    "name": "voice_id",
+    "type": "string",
+    "description": "Identifier of the target voice — a preset voice id or a voice element id, depending on voice_type."
+   },
+   {
+    "name": "voice_type",
+    "type": "string",
+    "description": "How to interpret voice_id: 'preset' for a built-in voice, 'element' for a user-created voice element.",
+    "options": [
+     "preset",
+     "element"
+    ],
+    "default": "preset"
+   },
+   {
+    "name": "folder_id",
+    "type": "string",
+    "description": "Optional folder to place the generated output in."
+   }
+  ],
+  "tags": []
+ },
+ {
+  "id": "dubbing",
+  "name": "dubbing",
+  "provider": "",
+  "description": "",
+  "aspectRatios": [],
+  "roles": [
+   "input_video"
+  ],
+  "params": [
+   {
+    "name": "target_language",
+    "type": "string",
+    "description": "Language to dub the video into.",
+    "options": [
+     "eng",
+     "cmn",
+     "fra",
+     "hin",
+     "ita",
+     "jpn",
+     "kor",
+     "por",
+     "rus",
+     "tur",
+     "spa",
+     "deu",
+     "ara",
+     "pol",
+     "ind",
+     "fil",
+     "swe",
+     "fin"
+    ]
+   },
+   {
+    "name": "folder_id",
+    "type": "string",
+    "description": "Destination folder id."
+   }
+  ],
+  "tags": []
+ },
+ {
+  "id": "sync_so",
+  "name": "Sync Lipsync 3",
+  "provider": "",
+  "description": "",
+  "aspectRatios": [],
+  "roles": [
+   "input_video",
+   "input_audio"
+  ],
+  "params": [
+   {
+    "name": "sync_mode",
+    "type": "string",
+    "description": "How to reconcile a duration mismatch between the video and the audio: 'bounce' ping-pongs the video, 'loop' repeats it, 'cut_off' truncates to the shorter input, 'silence' pads the audio, 'remap' reti",
+    "options": [
+     "bounce",
+     "loop",
+     "cut_off",
+     "silence",
+     "remap"
+    ],
+    "default": "bounce"
+   },
+   {
+    "name": "active_speaker_detection",
+    "type": "bool",
+    "description": "Which face to lipsync. true/false turns automatic detection on or off (default off). Or one object: {auto_detect}, {frame_number, coordinates: [x, y]} with a point on the face in that frame, {bounding"
+   },
+   {
+    "name": "segments",
+    "type": "object_array",
+    "description": "Lipsync only these time ranges of the video, up to 100, ordered, not overlapping, all within the video. Each takes start_time/end_time in seconds, optional audio_start_time/audio_end_time for the slic"
+   },
+   {
+    "name": "folder_id",
+    "type": "string",
+    "description": "Optional folder to place the generated output in."
+   }
+  ],
+  "tags": []
+ },
+ {
+  "id": "minimax_hailuo",
+  "name": "Minimax Hailuo",
+  "provider": "Hailuo",
+  "description": "Natural physics, facial emotion, multiple variants",
+  "aspectRatios": [],
+  "roles": [
+   "start_image",
+   "end_image"
+  ],
+  "params": [
+   {
+    "name": "variant",
+    "type": "string",
+    "description": "Minimax Hailuo model variant.",
+    "options": [
+     "minimax",
+     "minimax-fast",
+     "minimax-2.3",
+     "minimax-2.3-fast"
+    ],
+    "default": "minimax-2.3"
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds.",
+    "options": [
+     6,
+     10
+    ],
+    "default": 6
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution. '512' is incompatible with end_image, and is not supported by the 'minimax-2.3' / 'minimax-2.3-fast' variants.",
+    "options": [
+     "512",
+     "768",
+     "1080"
+    ],
+    "default": "768"
+   }
+  ],
+  "tags": [
+   "physics",
+   "emotion",
+   "facial",
+   "realistic",
+   "1080p",
+   "natural"
+  ]
+ },
+ {
+  "id": "minimax_h3",
+  "name": "MiniMax H3",
+  "provider": "MiniMax",
+  "description": "Multimodal video generation with keyframes or image/video/audio references",
+  "aspectRatios": [
+   "auto",
+   "21:9",
+   "16:9",
+   "4:3",
+   "1:1",
+   "3:4",
+   "9:16"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "image_references",
+   "video_references",
+   "audio_references"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (4-15). Whole number.",
+    "default": 5,
+    "min": 4,
+    "max": 15
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution.",
+    "options": [
+     "2K"
+    ],
+    "default": "2K"
+   },
+   {
+    "name": "batch_size",
+    "type": "number",
+    "description": "Number of videos to generate (1-4). Whole number.",
+    "default": 1,
+    "min": 1,
+    "max": 4
+   },
+   {
+    "name": "folder_id",
+    "type": "string",
+    "description": "Optional folder to place the generated video in."
+   }
+  ],
+  "tags": [
+   "text-to-video",
+   "image-to-video",
+   "reference",
+   "audio-reference",
+   "video-reference",
+   "start-frame",
+   "end-frame",
+   "2k"
+  ]
+ },
+ {
+  "id": "minimax_h3_max",
+  "name": "MiniMax H3 Max",
+  "provider": "MiniMax",
+  "description": "Fast text-to-video, keyframe, and multimodal-reference video generation",
+  "aspectRatios": [
+   "auto",
+   "21:9",
+   "16:9",
+   "4:3",
+   "1:1",
+   "3:4",
+   "9:16"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "image_references",
+   "video_references",
+   "audio_references"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (5-15). Whole number.",
+    "default": 5,
+    "min": 5,
+    "max": 15
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution.",
+    "options": [
+     "480p",
+     "768p"
+    ],
+    "default": "768p"
+   },
+   {
+    "name": "batch_size",
+    "type": "number",
+    "description": "Number of videos to generate (1-4). Whole number.",
+    "default": 1,
+    "min": 1,
+    "max": 4
+   },
+   {
+    "name": "folder_id",
+    "type": "string",
+    "description": "Optional folder to place the generated video in."
+   }
+  ],
+  "tags": [
+   "text-to-video",
+   "image-to-video",
+   "reference",
+   "video-reference",
+   "audio-reference",
+   "start-frame",
+   "end-frame",
+   "fast"
+  ]
+ },
+ {
+  "id": "wan2_6",
+  "name": "Wan 2.6 Video",
+  "provider": "Wan",
+  "description": "Open-weight, stylized, experimental creative",
+  "aspectRatios": [
+   "16:9",
+   "9:16",
+   "1:1"
+  ],
+  "roles": [
+   "image_references",
+   "video_references",
+   "audio_references"
+  ],
+  "params": [
+   {
+    "name": "quality",
+    "type": "string",
+    "description": "Output resolution / quality.",
+    "options": [
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds.",
+    "options": [
+     5,
+     10,
+     15
+    ],
+    "default": 5
+   }
+  ],
+  "tags": [
+   "stylized",
+   "experimental",
+   "creative",
+   "open-weight",
+   "artistic"
+  ]
+ },
+ {
+  "id": "seedance_2_0",
+  "name": "Seedance 2.0",
+  "provider": "Bytedance",
+  "description": "Reference-driven video with image/video/audio reference inputs, consistent identity, multi-SKU; optional generate_audio for native audio",
+  "aspectRatios": [
+   "auto",
+   "16:9",
+   "9:16",
+   "4:3",
+   "3:4",
+   "1:1",
+   "21:9"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "image_references",
+   "video_references",
+   "audio_references"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (4-15). Whole number.",
+    "default": 5,
+    "min": 4,
+    "max": 15
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution. 4k/1080p require mode='std'; mode='fast' supports 480p/720p only.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p",
+     "4k"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "'std' = higher quality, supports 480p/720p/1080p/4k, requires a Plus plan or higher (Pro on legacy plans); 'fast' = cheaper/faster, supports 480p/720p only, available from the Basic/Starter plan.",
+    "options": [
+     "std",
+     "fast"
+    ],
+    "default": "std"
+   },
+   {
+    "name": "bitrate_mode",
+    "type": "string",
+    "description": "'standard' = normal output bitrate; 'high' = higher bitrate output.",
+    "options": [
+     "standard",
+     "high"
+    ],
+    "default": "standard"
+   },
+   {
+    "name": "genre",
+    "type": "string",
+    "description": "Cinematic genre hint.",
+    "options": [
+     "auto",
+     "action",
+     "horror",
+     "comedy",
+     "noir",
+     "drama",
+     "epic"
+    ],
+    "default": "auto"
+   },
+   {
+    "name": "generate_audio",
+    "type": "bool",
+    "description": "Generate native audio for the video. Set false for a silent video. Independent of audio_references.",
+    "default": true
+   }
+  ],
+  "tags": [
+   "reference",
+   "identity",
+   "consistent",
+   "product",
+   "multi-sku",
+   "e-commerce",
+   "audio",
+   "audio-reference",
+   "video-reference",
+   "start-frame",
+   "end-frame",
+   "4k"
+  ]
+ },
+ {
+  "id": "seedance_2_0_mini",
+  "name": "Seedance 2.0 Mini",
+  "provider": "Bytedance",
+  "description": "Fast budget Seedance 2.0 variant with image/video/audio reference inputs and native audio",
+  "aspectRatios": [
+   "auto",
+   "16:9",
+   "9:16",
+   "4:3",
+   "3:4",
+   "1:1",
+   "21:9"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "image_references",
+   "video_references",
+   "audio_references"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (4-15). Whole number.",
+    "default": 5,
+    "min": 4,
+    "max": 15
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution (mini supports 480p/720p only).",
+    "options": [
+     "480p",
+     "720p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "bitrate_mode",
+    "type": "string",
+    "description": "'standard' = normal output bitrate; 'high' = higher bitrate output.",
+    "options": [
+     "standard",
+     "high"
+    ],
+    "default": "standard"
+   },
+   {
+    "name": "genre",
+    "type": "string",
+    "description": "Cinematic genre hint.",
+    "options": [
+     "auto",
+     "action",
+     "horror",
+     "comedy",
+     "noir",
+     "drama",
+     "epic"
+    ],
+    "default": "auto"
+   },
+   {
+    "name": "generate_audio",
+    "type": "bool",
+    "description": "Generate native audio for the video. Set false for a silent video. Independent of audio_references.",
+    "default": true
+   }
+  ],
+  "tags": [
+   "fast",
+   "budget",
+   "reference",
+   "identity",
+   "consistent",
+   "audio",
+   "audio-reference",
+   "video-reference",
+   "start-frame",
+   "end-frame"
+  ]
+ },
+ {
+  "id": "seedance_2_5",
+  "name": "Seedance 2.5",
+  "provider": "Bytedance",
+  "description": "Seedance 2.5 text-to-video, multimodal omni-reference generation, video edit, and video extension",
+  "aspectRatios": [
+   "auto",
+   "21:9",
+   "16:9",
+   "4:3",
+   "1:1",
+   "3:4",
+   "9:16"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "image_references",
+   "video_references",
+   "audio_references"
+  ],
+  "params": [
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "Generation mode: 't2v' for prompt-only generation, 'omni_reference' for image, video, or audio references, 'video_edit' to edit one reference video (billed by that video's duration; 'duration' and 'as",
+    "options": [
+     "t2v",
+     "omni_reference",
+     "video_edit",
+     "video_extension"
+    ],
+    "default": "t2v"
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (4-30). Whole number.",
+    "default": 5,
+    "min": 4,
+    "max": 30
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p",
+     "4k"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "generate_audio",
+    "type": "bool",
+    "description": "Generate audio for the output video.",
+    "default": true
+   },
+   {
+    "name": "bitrate_mode",
+    "type": "string",
+    "description": "'standard' = normal output bitrate; 'high' = higher bitrate output.",
+    "options": [
+     "standard",
+     "high"
+    ],
+    "default": "standard"
+   },
+   {
+    "name": "extension_mode",
+    "type": "string",
+    "description": "Extension direction; required for mode 'video_extension' and not allowed otherwise.",
+    "options": [
+     "backward",
+     "forward"
+    ]
+   },
+   {
+    "name": "draft",
+    "type": "bool",
+    "description": "Generate a 480p draft that can be finalized within seven days.",
+    "default": false
+   },
+   {
+    "name": "draft_job_id",
+    "type": "string",
+    "description": "Completed draft job to finalize at the selected resolution. The final renders the draft's full duration and is billed for it; 'duration' is ignored."
+   }
+  ],
+  "tags": [
+   "text-to-video",
+   "reference",
+   "identity",
+   "audio-reference",
+   "video-reference",
+   "video-edit",
+   "video-extension",
+   "480p",
+   "720p",
+   "1080p",
+   "unlim"
+  ]
+ },
+ {
+  "id": "seedance_2_5_flash",
+  "name": "Seedance 2.5 Flash",
+  "provider": "Bytedance",
+  "description": "Seedance 2.5 Flash video generation, editing, and extension",
+  "aspectRatios": [
+   "auto",
+   "21:9",
+   "16:9",
+   "4:3",
+   "1:1",
+   "3:4",
+   "9:16"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "image_references",
+   "video_references",
+   "audio_references"
+  ],
+  "params": [
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "Generation mode: 't2v' for prompt-only generation, 'omni_reference' for image, video, or audio references, 'video_edit' to edit one reference video (billed by that video's duration; 'duration' and 'as",
+    "options": [
+     "t2v",
+     "omni_reference",
+     "video_edit",
+     "video_extension"
+    ],
+    "default": "t2v"
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (4-30). Whole number.",
+    "default": 5,
+    "min": 4,
+    "max": 30
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "options": [
+     "480p",
+     "720p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "generate_audio",
+    "type": "bool",
+    "description": "Generate audio for the output video.",
+    "default": true
+   },
+   {
+    "name": "bitrate_mode",
+    "type": "string",
+    "description": "'standard' = normal output bitrate; 'high' = higher bitrate output.",
+    "options": [
+     "standard",
+     "high"
+    ],
+    "default": "standard"
+   },
+   {
+    "name": "extension_mode",
+    "type": "string",
+    "description": "Extension direction; required for mode 'video_extension' and not allowed otherwise.",
+    "options": [
+     "backward",
+     "forward"
+    ]
+   }
+  ],
+  "tags": [
+   "text-to-video",
+   "reference",
+   "identity",
+   "audio-reference",
+   "video-reference",
+   "video-edit",
+   "video-extension",
+   "480p",
+   "720p"
+  ]
+ },
+ {
+  "id": "ad_multiplier",
+  "name": "Ad Multiplier",
+  "provider": "Higgsfield",
+  "description": "Ad Multiplier video generation powered by Seedance 2.5",
+  "aspectRatios": [
+   "auto",
+   "21:9",
+   "16:9",
+   "4:3",
+   "1:1",
+   "3:4",
+   "9:16"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "image_references",
+   "video_references",
+   "audio_references"
+  ],
+  "params": [
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "Generation mode: 't2v' for prompt-only generation, 'omni_reference' for image, video, or audio references, 'video_edit' to edit one reference video (billed by that video's duration; 'duration' and 'as",
+    "options": [
+     "t2v",
+     "omni_reference",
+     "video_edit",
+     "video_extension"
+    ],
+    "default": "t2v"
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (4-30). Whole number.",
+    "default": 5,
+    "min": 4,
+    "max": 30
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 480p, 720p, or 1080p.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "generate_audio",
+    "type": "bool",
+    "description": "Generate audio for the output video.",
+    "default": true
+   },
+   {
+    "name": "bitrate_mode",
+    "type": "string",
+    "description": "'standard' = normal output bitrate; 'high' = higher bitrate output.",
+    "options": [
+     "standard",
+     "high"
+    ],
+    "default": "standard"
+   },
+   {
+    "name": "extension_mode",
+    "type": "string",
+    "description": "Extension direction; required for mode 'video_extension' and not allowed otherwise.",
+    "options": [
+     "backward",
+     "forward"
+    ]
+   }
+  ],
+  "tags": [
+   "text-to-video",
+   "reference",
+   "identity",
+   "audio-reference",
+   "video-reference",
+   "video-edit",
+   "video-extension",
+   "480p",
+   "720p",
+   "1080p"
+  ]
+ },
+ {
+  "id": "ad_multiplier_v2",
+  "name": "Ad Multiplier Recreate",
+  "provider": "Higgsfield",
+  "description": "Recreate a 4-30 second source ad as a new ad for another audience, language, product, cast or setting, keeping its structure, beats and pacing, or regenerate only its hook, its CTA or both and stitch ",
+  "aspectRatios": [],
+  "roles": [
+   "video_references",
+   "image_references"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 480p, 720p, or 1080p.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "recreate renders the whole ad again and costs the source length rounded up. sections renders a new hook (4-15 s), CTA (4-5 s) or both, each in its own render, and stitches them in place of the source ",
+    "options": [
+     "recreate",
+     "sections"
+    ],
+    "default": "recreate"
+   },
+   {
+    "name": "section",
+    "type": "string",
+    "description": "With mode sections, which part to regenerate: hook (the opening), cta (the closing call to action) or both. Omit it for recreate.",
+    "options": [
+     "hook",
+     "cta",
+     "both"
+    ]
+   }
+  ],
+  "tags": [
+   "ad",
+   "recreate",
+   "video-reference",
+   "localization",
+   "product-swap",
+   "audience",
+   "hook",
+   "cta",
+   "480p",
+   "720p",
+   "1080p"
+  ]
+ },
+ {
+  "id": "cinematic_studio_video_4_0",
+  "name": "Cinema Studio 4.0",
+  "provider": "Higgsfield",
+  "description": "Cinema-grade video generation with automatic prompt direction and camera, lighting, pacing, genre, era, and color controls",
+  "aspectRatios": [
+   "auto",
+   "21:9",
+   "16:9",
+   "4:3",
+   "1:1",
+   "3:4",
+   "9:16"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "image_references",
+   "video_references",
+   "audio_references"
+  ],
+  "params": [
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "Generation mode: 't2v' for prompt-only generation, 'omni_reference' for image, video, or audio references, 'video_edit' to edit one reference video (billed by that video's duration; 'duration' and 'as",
+    "options": [
+     "t2v",
+     "omni_reference",
+     "video_edit",
+     "video_extension"
+    ],
+    "default": "t2v"
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (4-30). Whole number.",
+    "default": 5,
+    "min": 4,
+    "max": 30
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 480p, 720p, or 1080p.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "generate_audio",
+    "type": "bool",
+    "description": "Generate audio for the output video.",
+    "default": true
+   },
+   {
+    "name": "bitrate_mode",
+    "type": "string",
+    "description": "'standard' = normal output bitrate; 'high' = higher bitrate output.",
+    "options": [
+     "standard",
+     "high"
+    ],
+    "default": "standard"
+   },
+   {
+    "name": "extension_mode",
+    "type": "string",
+    "description": "Extension direction; required for mode 'video_extension' and not allowed otherwise.",
+    "options": [
+     "backward",
+     "forward"
+    ]
+   },
+   {
+    "name": "era_id",
+    "type": "string",
+    "description": "Cinema Studio 4.0 creative-control id selecting the film era."
+   },
+   {
+    "name": "camera_model_id",
+    "type": "string",
+    "description": "Cinema Studio 4.0 creative-control id selecting the camera body."
+   },
+   {
+    "name": "camera_lens_id",
+    "type": "string",
+    "description": "Cinema Studio 4.0 creative-control id selecting the lens."
+   },
+   {
+    "name": "camera_aperture_id",
+    "type": "string",
+    "description": "Cinema Studio 4.0 creative-control id selecting the aperture."
+   },
+   {
+    "name": "pacing_id",
+    "type": "string",
+    "description": "Cinema Studio 4.0 creative-control id selecting montage pacing."
+   },
+   {
+    "name": "genre_id",
+    "type": "string",
+    "description": "Cinema Studio 4.0 creative-control id selecting the film genre."
+   },
+   {
+    "name": "light",
+    "type": "string",
+    "description": "Lighting source: 'preset' for a Cinema Studio scheme, 'user' for the caller's saved lighting preset, or 'custom' for a placed rig.",
+    "options": [
+     "preset",
+     "custom",
+     "user"
+    ]
+   },
+   {
+    "name": "light_id",
+    "type": "string",
+    "description": "Lighting id. Use a Cinema Studio control id with light='preset', a saved lighting-preset id with light='user', or 'custom' for a placed rig."
+   },
+   {
+    "name": "light_custom",
+    "type": "object_array",
+    "description": "Ordered custom lighting rig. The first source is the key light. Each item is an object {direction: top|bottom|left|right|front|back|top-left|top-right|bottom-left|bottom-right|front-top|front-bottom|f"
+   },
+   {
+    "name": "color_palette",
+    "type": "string",
+    "description": "Color palette selection with type 'preset' or 'user' and its id."
+   }
+  ],
+  "tags": [
+   "cinematic",
+   "director",
+   "text-to-video",
+   "reference",
+   "audio-reference",
+   "video-reference",
+   "video-edit",
+   "video-extension",
+   "480p",
+   "720p"
+  ]
+ },
+ {
+  "id": "draw_to_video",
+  "name": "Draw To Video",
+  "provider": "",
+  "description": "",
+  "aspectRatios": [
+   "auto",
+   "21:9",
+   "16:9",
+   "4:3",
+   "1:1",
+   "3:4",
+   "9:16"
+  ],
+  "roles": [
+   "video",
+   "image_references",
+   "ref_image"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration of the output video in seconds."
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "generate_audio",
+    "type": "bool",
+    "description": "Generate native audio for the video.",
+    "default": false
+   },
+   {
+    "name": "enhancer",
+    "type": "bool",
+    "description": "Enhance the prompt before generation.",
+    "default": true
+   }
+  ],
+  "tags": []
+ },
+ {
+  "id": "reframe",
+  "name": "Reframe",
+  "provider": "",
+  "description": "",
+  "aspectRatios": [
+   "21:9",
+   "16:9",
+   "4:3",
+   "1:1",
+   "3:4",
+   "9:16"
+  ],
+  "roles": [
+   "video_references",
+   "start_image",
+   "image_references"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration of the source video in seconds (used for pricing)."
+   }
+  ],
+  "tags": []
+ },
+ {
+  "id": "topaz_hyperion_2_5",
+  "name": "Topaz Hyperion 2.5",
+  "provider": "topaz",
+  "description": "Convert SDR video to HDR while preserving the source dimensions and frame rate.",
+  "aspectRatios": [],
+  "roles": [
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "output_format",
+    "type": "string",
+    "description": "HDR output format. ProRes is returned as MOV; EXR as a ZIP archive.",
+    "options": [
+     "h265",
+     "prores",
+     "exr"
+    ],
+    "default": "prores"
+   }
+  ],
+  "tags": []
+ },
+ {
+  "id": "topaz_video",
+  "name": "Topaz",
+  "provider": "",
+  "description": "",
+  "aspectRatios": [
+   "auto",
+   "21:9",
+   "16:9",
+   "4:3",
+   "1:1",
+   "3:4",
+   "9:16"
+  ],
+  "roles": [
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Target output resolution.",
+    "options": [
+     "1080p",
+     "2160p"
+    ],
+    "default": "1080p"
+   },
+   {
+    "name": "enhancement",
+    "type": "string",
+    "description": "Enhancement settings (omit to use Topaz defaults). Accepts an object {model: slp-2.5|prob-4|ahq-12|iris-3|Iris-3|rhea-1|ghq-5|thd-3|slf-1|slc-1, params: value, astra_params: value}."
+   },
+   {
+    "name": "frame_interpolation",
+    "type": "string",
+    "description": "Frame interpolation (omit to disable). Accepts an object {model: apo-8|chr-2 (required), fps: integer (required), slowmo: integer (required)}."
+   }
+  ],
+  "tags": []
+ },
+ {
+  "id": "bytedance_video_upscale",
+  "name": "Bytedance Video Upscale",
+  "provider": "",
+  "description": "",
+  "aspectRatios": [],
+  "roles": [
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "fps",
+    "type": "number",
+    "description": "Output frame rate in frames per second (24-60). Whole number.",
+    "default": 24,
+    "min": 24,
+    "max": 60
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Target output resolution.",
+    "options": [
+     "1080p",
+     "2k",
+     "4k"
+    ],
+    "default": "2k"
+   },
+   {
+    "name": "preset",
+    "type": "string",
+    "description": "Content-type preset that tunes the upscaler for the source material.",
+    "options": [
+     "common",
+     "aigc",
+     "short_series",
+     "ugc",
+     "old_film"
+    ],
+    "default": "common"
+   },
+   {
+    "name": "model_version",
+    "type": "string",
+    "description": "Upscaler model tier: 'standard' or higher-quality 'pro'.",
+    "options": [
+     "standard",
+     "pro"
+    ],
+    "default": "standard"
+   }
+  ],
+  "tags": []
+ },
+ {
+  "id": "video_upscale",
+  "name": "Video Upscale",
+  "provider": "",
+  "description": "",
+  "aspectRatios": [],
+  "roles": [
+   "input_video"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration of the source video in seconds. Optional; derived from the video metadata when omitted.",
+    "min": 0
+   },
+   {
+    "name": "folder_id",
+    "type": "string",
+    "description": "Optional folder to place the generated output in."
+   }
+  ],
+  "tags": []
+ },
+ {
+  "id": "video_deflicker",
+  "name": "Video Deflicker",
+  "provider": "",
+  "description": "",
+  "aspectRatios": [],
+  "roles": [
+   "input_video"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Optional duration of the output video in seconds.",
+    "min": 0
+   },
+   {
+    "name": "folder_id",
+    "type": "string",
+    "description": "Optional folder to place the generated output in."
+   }
+  ],
+  "tags": []
+ },
+ {
+  "id": "kling2_6",
+  "name": "Kling 2.6 Video",
+  "provider": "Kling",
+  "description": "Cinematic motion, advanced physics",
+  "aspectRatios": [
+   "16:9",
+   "9:16",
+   "1:1"
+  ],
+  "roles": [
+   "start_image"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Video duration in seconds.",
+    "options": [
+     5,
+     10
+    ],
+    "default": 5
+   },
+   {
+    "name": "sound",
+    "type": "bool",
+    "description": "Generate the video with native audio.",
+    "default": true
+   }
+  ],
+  "tags": [
+   "cinematic",
+   "motion",
+   "physics",
+   "advanced",
+   "audio"
+  ]
+ },
+ {
+  "id": "kling3_0",
+  "name": "Kling v3.0",
+  "provider": "Kling",
+  "description": "Multi-shot, audio sync, motion transfer",
+  "aspectRatios": [
+   "16:9",
+   "9:16",
+   "1:1"
+  ],
+  "roles": [
+   "start_image",
+   "end_image"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (3-15). Whole number.",
+    "default": 5,
+    "min": 3,
+    "max": 15
+   },
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "Generation mode: 'std' (standard), 'pro' (higher quality), or '4k' (4K resolution).",
+    "options": [
+     "std",
+     "pro",
+     "4k"
+    ],
+    "default": "std"
+   },
+   {
+    "name": "sound",
+    "type": "string",
+    "description": "Generate audio. Use 'off' for silent video and lower credits.",
+    "options": [
+     "on",
+     "off"
+    ],
+    "default": "on"
+   }
+  ],
+  "tags": [
+   "multi-shot",
+   "audio",
+   "motion-transfer",
+   "cinematic",
+   "advanced"
+  ]
+ },
+ {
+  "id": "kling3_0_turbo",
+  "name": "Kling 3.0 Turbo",
+  "provider": "Kling",
+  "description": "Fast text-to-video and single start-frame animation",
+  "aspectRatios": [
+   "16:9",
+   "9:16",
+   "1:1"
+  ],
+  "roles": [
+   "start_image"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution.",
+    "options": [
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (3-15). Whole number.",
+    "default": 5,
+    "min": 3,
+    "max": 15
+   }
+  ],
+  "tags": [
+   "fast",
+   "turbo",
+   "text-to-video",
+   "image-to-video",
+   "start-frame",
+   "budget",
+   "kling"
+  ]
+ },
+ {
+  "id": "kling4_0",
+  "name": "Kling 4.0",
+  "provider": "Kling",
+  "description": "Generate video from text, ordered keyframes, references, or edit an input video",
+  "aspectRatios": [
+   "21:9",
+   "16:9",
+   "9:16",
+   "1:1",
+   "auto"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "image_references",
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "Generation mode.",
+    "options": [
+     "text-to-video",
+     "image-to-video",
+     "reference-to-video",
+     "video-edit"
+    ],
+    "default": "text-to-video"
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution.",
+    "options": [
+     "720p",
+     "1080p",
+     "4k"
+    ],
+    "default": "1080p"
+   },
+   {
+    "name": "dynamic_range",
+    "type": "string",
+    "description": "Output dynamic range. HDR requires 1080p or 4K.",
+    "options": [
+     "sdr",
+     "hdr"
+    ],
+    "default": "sdr"
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in whole seconds (3-30). Whole number.",
+    "default": 10,
+    "min": 3,
+    "max": 30
+   },
+   {
+    "name": "kling_element_ids",
+    "type": "string_array",
+    "description": "Accessible, ready Kling element IDs or reference UUIDs (up to seven)."
+   }
+  ],
+  "tags": [
+   "text-to-video",
+   "image-to-video",
+   "reference-to-video",
+   "video-edit",
+   "keyframes"
+  ]
+ },
+ {
+  "id": "kling_4_0_flash",
+  "name": "Kling 4.0 Flash",
+  "provider": "Kling",
+  "description": "Fast 720p video from text, one first frame, references, or an input video",
+  "aspectRatios": [
+   "21:9",
+   "16:9",
+   "9:16",
+   "1:1",
+   "auto"
+  ],
+  "roles": [
+   "start_image",
+   "image_references",
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "Generation mode.",
+    "options": [
+     "text-to-video",
+     "image-to-video",
+     "reference-to-video",
+     "video-edit"
+    ],
+    "default": "text-to-video"
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution.",
+    "options": [
+     "720p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in whole seconds (3-20). Whole number.",
+    "default": 10,
+    "min": 3,
+    "max": 20
+   },
+   {
+    "name": "kling_element_ids",
+    "type": "string_array",
+    "description": "Accessible, ready Kling element IDs or reference UUIDs (up to seven)."
+   }
+  ],
+  "tags": [
+   "fast",
+   "text-to-video",
+   "image-to-video",
+   "reference-to-video",
+   "video-edit"
+  ]
+ },
+ {
+  "id": "kling_o3_image_reference",
+  "name": "Kling 3.0 Omni",
+  "provider": "Kling",
+  "description": "Generate video from text and up to seven reference images",
+  "aspectRatios": [
+   "16:9",
+   "9:16",
+   "1:1"
+  ],
+  "roles": [
+   "image_references"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (3-15). Whole number.",
+    "default": 5,
+    "min": 3,
+    "max": 15
+   },
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "Output quality: Standard, Pro, or 4K.",
+    "options": [
+     "std",
+     "pro",
+     "4k"
+    ],
+    "default": "std"
+   },
+   {
+    "name": "sound",
+    "type": "string",
+    "description": "Generate audio or a silent video.",
+    "options": [
+     "on",
+     "off"
+    ],
+    "default": "on"
+   },
+   {
+    "name": "multi_shots",
+    "type": "bool",
+    "description": "Generate a sequence of multiple shots.",
+    "default": false
+   },
+   {
+    "name": "multi_prompt",
+    "type": "object_array",
+    "description": "Ordered shot prompts and durations; required when multi_shots is true. Each item is an object {prompt: string (required), duration: integer}."
+   }
+  ],
+  "tags": [
+   "multi-shot",
+   "audio",
+   "4k"
+  ]
+ },
+ {
+  "id": "kling_o3_flf",
+  "name": "Kling 3.0 Omni (Frames)",
+  "provider": "Kling",
+  "description": "Generate video from text or a first frame and optional last frame",
+  "aspectRatios": [
+   "16:9",
+   "9:16",
+   "1:1"
+  ],
+  "roles": [
+   "start_image",
+   "end_image"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (3-15). Whole number.",
+    "default": 5,
+    "min": 3,
+    "max": 15
+   },
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "Output quality: Standard, Pro, or 4K.",
+    "options": [
+     "std",
+     "pro",
+     "4k"
+    ],
+    "default": "std"
+   },
+   {
+    "name": "sound",
+    "type": "string",
+    "description": "Generate audio or a silent video.",
+    "options": [
+     "on",
+     "off"
+    ],
+    "default": "on"
+   },
+   {
+    "name": "multi_shots",
+    "type": "bool",
+    "description": "Generate a sequence of multiple shots.",
+    "default": false
+   },
+   {
+    "name": "multi_prompt",
+    "type": "object_array",
+    "description": "Ordered shot prompts and durations; required when multi_shots is true. Each item is an object {prompt: string (required), duration: integer}."
+   }
+  ],
+  "tags": [
+   "multi-shot",
+   "audio",
+   "4k"
+  ]
+ },
+ {
+  "id": "kling_video_edit",
+  "name": "Kling 3.0 Omni Edit",
+  "provider": "Kling",
+  "description": "Edit a source video with text instructions and optional reference images",
+  "aspectRatios": [],
+  "roles": [
+   "video_references",
+   "image_references"
+  ],
+  "params": [
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "Output quality: Standard, Pro, or 4K.",
+    "options": [
+     "std",
+     "pro",
+     "4k"
+    ],
+    "default": "pro"
+   }
+  ],
+  "tags": [
+   "video-edit",
+   "reference",
+   "4k"
+  ]
+ },
+ {
+  "id": "happy_horse_video",
+  "name": "Happy Horse Video",
+  "provider": "Happy Horse",
+  "description": "Text-to-video and single start-frame animation",
+  "aspectRatios": [
+   "16:9",
+   "9:16",
+   "1:1",
+   "4:3",
+   "3:4"
+  ],
+  "roles": [
+   "start_image"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution.",
+    "options": [
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (3-15). Whole number.",
+    "default": 5,
+    "min": 3,
+    "max": 15
+   }
+  ],
+  "tags": [
+   "text-to-video",
+   "image-to-video",
+   "start-frame",
+   "happy-horse"
+  ]
+ },
+ {
+  "id": "hf_mult_motion_control",
+  "name": "Genjutsu",
+  "provider": "Higgsfield",
+  "description": "Transfer motion from a reference video to subjects in reference images",
+  "aspectRatios": [],
+  "roles": [
+   "image_references",
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 480p, 720p, or 1080p.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   }
+  ],
+  "tags": [
+   "motion-control",
+   "image-to-video",
+   "video-reference",
+   "480p",
+   "720p",
+   "1080p"
+  ]
+ },
+ {
+  "id": "hf_mult_replace_object",
+  "name": "Genjutsu",
+  "provider": "Higgsfield",
+  "description": "Replace objects in a source video using reference images",
+  "aspectRatios": [],
+  "roles": [
+   "image_references",
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 480p, 720p, or 1080p.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   }
+  ],
+  "tags": [
+   "video-edit",
+   "object-replacement",
+   "reference",
+   "480p",
+   "720p",
+   "1080p"
+  ]
+ },
+ {
+  "id": "hf_mult_motion_control_flash",
+  "name": "Genjutsu Lite",
+  "provider": "Higgsfield",
+  "description": "Transfer motion from a reference video to subjects in reference images (Wan 3.0, up to 15 seconds)",
+  "aspectRatios": [],
+  "roles": [
+   "image_references",
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 480p, 720p, or 1080p.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   }
+  ],
+  "tags": [
+   "motion-control",
+   "image-to-video",
+   "video-reference",
+   "480p",
+   "720p",
+   "1080p"
+  ]
+ },
+ {
+  "id": "hf_mult_replace_object_flash",
+  "name": "Genjutsu Lite",
+  "provider": "Higgsfield",
+  "description": "Replace objects in a source video using reference images (Kling 4.0)",
+  "aspectRatios": [],
+  "roles": [
+   "image_references",
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 720p or 1080p.",
+    "options": [
+     "720p",
+     "1080p",
+     "4k"
+    ],
+    "default": "720p"
+   }
+  ],
+  "tags": [
+   "video-edit",
+   "object-replacement",
+   "reference",
+   "720p",
+   "1080p"
+  ]
+ },
+ {
+  "id": "intone",
+  "name": "Higgsfield Intone",
+  "provider": "Higgsfield",
+  "description": "Talking-head video: one or two characters speak one to six voice recordings, alone to the camera or to each other, in the room of a location image or one the prompt names; a prompt asking for action, ",
+  "aspectRatios": [
+   "21:9",
+   "16:9",
+   "9:16",
+   "1:1",
+   "4:3",
+   "3:4"
+  ],
+  "roles": [
+   "character_images",
+   "location_image",
+   "image_references",
+   "audio_references"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 480p, 720p or 1080p.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "1080p"
+   },
+   {
+    "name": "bitrate_mode",
+    "type": "string",
+    "description": "Bitrate of the output video: high or standard.",
+    "options": [
+     "high",
+     "standard"
+    ],
+    "default": "high"
+   }
+  ],
+  "tags": [
+   "talking-head",
+   "lip-sync",
+   "dialogue",
+   "image-to-video",
+   "audio-reference",
+   "480p",
+   "720p",
+   "1080p"
+  ]
+ },
+ {
+  "id": "kling3_0_motion_control",
+  "name": "Kling 3.0 Motion Control",
+  "provider": "",
+  "description": "",
+  "aspectRatios": [],
+  "roles": [
+   "image_references",
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "Motion control quality mode. 'std' = standard, 'pro' = higher quality.",
+    "options": [
+     "std",
+     "pro"
+    ],
+    "default": "std"
+   },
+   {
+    "name": "background_source",
+    "type": "string",
+    "description": "Which input provides the background of the output: the reference image or the reference video.",
+    "options": [
+     "input_image",
+     "input_video"
+    ],
+    "default": "input_image"
+   }
+  ],
+  "tags": []
+ },
+ {
+  "id": "grok_video",
+  "name": "Grok Video",
+  "provider": "xAI",
+  "description": "Text and image-to-video, audio support",
+  "aspectRatios": [
+   "16:9",
+   "9:16",
+   "1:1"
+  ],
+  "roles": [
+   "start_image"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (1-15). Whole number.",
+    "default": 5,
+    "min": 1,
+    "max": 15
+   }
+  ],
+  "tags": [
+   "audio",
+   "versatile",
+   "text-to-video",
+   "image-to-video"
+  ]
+ },
+ {
+  "id": "gemini_omni_flash_1_1",
+  "name": "Gemini Omni Flash 1.1",
+  "provider": "Google",
+  "description": "Gemini Omni Flash 1.1 text-to-video, keyframe animation, multimodal reference generation, and video editing with native audio",
+  "aspectRatios": [
+   "16:9",
+   "9:16"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "image_references",
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "Generation mode.",
+    "options": [
+     "text-to-video",
+     "image-to-video",
+     "reference-to-video",
+     "edit"
+    ]
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Output duration in seconds (3-10). Ignored in edit mode, which uses the source video duration capped at 30 seconds. Whole number.",
+    "default": 8,
+    "min": 3,
+    "max": 10
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 360p, 720p, 1080p, or 4K.",
+    "options": [
+     "360p",
+     "720p",
+     "1080p",
+     "4k"
+    ],
+    "default": "720p"
+   }
+  ],
+  "tags": [
+   "audio",
+   "text-to-video",
+   "image-to-video",
+   "reference",
+   "video-edit",
+   "360p",
+   "720p",
+   "1080p",
+   "4k"
+  ]
+ },
+ {
+  "id": "gemini_omni_flash_1_2",
+  "name": "Gemini Omni Flash 1.2",
+  "provider": "Google",
+  "description": "Gemini Omni Flash 1.2 video generation, keyframes, multimodal references, editing with reference images, and clip extension with native audio",
+  "aspectRatios": [
+   "16:9",
+   "9:16"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "image_references",
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "Generation mode.",
+    "options": [
+     "text-to-video",
+     "image-to-video",
+     "reference-to-video",
+     "edit",
+     "extend"
+    ]
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Output seconds: 3-15 for text or a single first frame, 3-10 for references or first/last frames. For extend, 3-10 added seconds. Ignored for edit, which uses the source length (3-15 seconds). Whole nu",
+    "default": 8,
+    "min": 3,
+    "max": 15
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 360p, 720p, 1080p, or 4K.",
+    "options": [
+     "360p",
+     "720p",
+     "1080p",
+     "4k"
+    ],
+    "default": "720p"
+   }
+  ],
+  "tags": [
+   "audio",
+   "text-to-video",
+   "image-to-video",
+   "reference",
+   "video-edit",
+   "360p",
+   "720p",
+   "1080p",
+   "4k",
+   "video-extend"
+  ]
+ },
+ {
+  "id": "wan2_7",
+  "name": "Wan 2.7",
+  "provider": "Wan",
+  "description": "Synchronized audio, character-consistent video",
+  "aspectRatios": [
+   "16:9",
+   "9:16",
+   "1:1",
+   "4:3",
+   "3:4"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "audio_references"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (2-15). Whole number.",
+    "default": 5,
+    "min": 2,
+    "max": 15
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution.",
+    "options": [
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   }
+  ],
+  "tags": [
+   "audio",
+   "character",
+   "consistent",
+   "sync",
+   "sound"
+  ]
+ },
+ {
+  "id": "wan3_0",
+  "name": "Wan 3.0",
+  "provider": "Wan",
+  "description": "Wan 3.0 text-to-video, first/last frame video, and multimodal reference-to-video with native audio",
+  "aspectRatios": [
+   "auto",
+   "16:9",
+   "9:16",
+   "1:1",
+   "4:3",
+   "3:4"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "image_references",
+   "video_references",
+   "audio_references"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (2-30), or -1 to let the model choose the length from the prompt and media. Smart duration (-1) is only available for unlimited generations. Whole number.",
+    "default": 5,
+    "min": -1,
+    "max": 30
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 480p, 720p, or 1080p.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "generate_audio",
+    "type": "bool",
+    "description": "Generate a native audio track for the output video.",
+    "default": true
+   },
+   {
+    "name": "enable_thinking",
+    "type": "bool",
+    "description": "Let the model reason about the prompt before generating (slower, better prompt adherence).",
+    "default": false
+   }
+  ],
+  "tags": [
+   "text-to-video",
+   "reference",
+   "identity",
+   "audio-reference",
+   "video-reference",
+   "first-last-frame",
+   "sound",
+   "thinking",
+   "480p",
+   "720p",
+   "1080p"
+  ]
+ },
+ {
+  "id": "wan3_0_prime",
+  "name": "Wan 3.0 Prime",
+  "provider": "Wan",
+  "description": "Wan 3.0 Prime text-to-video, first/last frame video, and multimodal reference-to-video with native audio",
+  "aspectRatios": [
+   "auto",
+   "16:9",
+   "9:16",
+   "1:1",
+   "4:3",
+   "3:4"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "image_references",
+   "video_references",
+   "audio_references"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (2-30), or -1 to let the model choose the length from the prompt and media. Smart duration (-1) is only available for unlimited generations. Whole number.",
+    "default": 5,
+    "min": -1,
+    "max": 30
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 480p, 720p, or 1080p.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "generate_audio",
+    "type": "bool",
+    "description": "Generate a native audio track for the output video.",
+    "default": true
+   },
+   {
+    "name": "enable_thinking",
+    "type": "bool",
+    "description": "Let the model reason about the prompt before generating (slower, better prompt adherence).",
+    "default": false
+   }
+  ],
+  "tags": [
+   "text-to-video",
+   "reference",
+   "identity",
+   "audio-reference",
+   "video-reference",
+   "first-last-frame",
+   "sound",
+   "thinking",
+   "480p",
+   "720p",
+   "1080p",
+   "prime"
+  ]
+ },
+ {
+  "id": "veo3_1",
+  "name": "Google Veo 3.1",
+  "provider": "Google",
+  "description": "Ultra-realistic, top-tier cinematic quality",
+  "aspectRatios": [
+   "16:9",
+   "9:16"
+  ],
+  "roles": [
+   "start_image"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration of the output video in seconds.",
+    "options": [
+     4,
+     6,
+     8
+    ],
+    "default": 8
+   },
+   {
+    "name": "quality",
+    "type": "string",
+    "description": "Output quality tier.",
+    "options": [
+     "basic",
+     "high",
+     "ultra"
+    ],
+    "default": "basic"
+   },
+   {
+    "name": "variant",
+    "type": "string",
+    "description": "Veo 3.1 variant: 'veo-3-1-preview' = best quality, 'veo-3-1-fast' = faster generation.",
+    "options": [
+     "veo-3-1-preview",
+     "veo-3-1-fast"
+    ],
+    "default": "veo-3-1-fast"
+   }
+  ],
+  "tags": [
+   "ultra-realistic",
+   "cinematic",
+   "top-tier",
+   "quality",
+   "audio"
+  ]
+ },
+ {
+  "id": "veo3_1_lite",
+  "name": "Google Veo 3.1 Lite",
+  "provider": "Google",
+  "description": "Fast, affordable, budget batch clips",
+  "aspectRatios": [
+   "16:9",
+   "9:16",
+   "auto"
+  ],
+  "roles": [
+   "start_image",
+   "end_image"
+  ],
+  "params": [
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration of the output video in seconds.",
+    "options": [
+     4,
+     6,
+     8
+    ],
+    "default": 8
+   },
+   {
+    "name": "generate_audio",
+    "type": "bool",
+    "description": "Generate native audio for the video.",
+    "default": false
+   }
+  ],
+  "tags": [
+   "fast",
+   "budget",
+   "affordable",
+   "batch",
+   "lite"
+  ]
+ },
+ {
+  "id": "depth_anything_video",
+  "name": "Depth Anything Video",
+  "provider": "Depth Anything",
+  "description": "Generate a depth map from a source video",
+  "aspectRatios": [],
+  "roles": [
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "variant",
+    "type": "string",
+    "description": "Depth estimation model size.",
+    "options": [
+     "VDA-Small",
+     "VDA-Base",
+     "VDA-Large"
+    ],
+    "default": "VDA-Large"
+   },
+   {
+    "name": "colormap",
+    "type": "string",
+    "description": "Color palette for the depth map.",
+    "options": [
+     "grayscale",
+     "turbo",
+     "inferno",
+     "magma",
+     "viridis"
+    ],
+    "default": "grayscale"
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution mode.",
+    "options": [
+     "auto",
+     "360p",
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "auto"
+   },
+   {
+    "name": "max_frames",
+    "type": "number",
+    "description": "Maximum frames to process; defaults to at most 1800 source frames. Whole number.",
+    "min": 1,
+    "max": 1800
+   },
+   {
+    "name": "side_by_side",
+    "type": "bool",
+    "description": "Show the source video beside the depth map.",
+    "default": false
+   }
+  ],
+  "tags": [
+   "depth-map"
+  ]
+ },
+ {
+  "id": "sam_3_video",
+  "name": "Remove Background",
+  "provider": "",
+  "description": "",
+  "aspectRatios": [],
+  "roles": [
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "apply_mask",
+    "type": "bool",
+    "description": "Apply the segmentation mask to the output video.",
+    "default": true
+   },
+   {
+    "name": "frames_count",
+    "type": "number",
+    "description": "Number of frames to process. Defaults to the full clip when omitted. Whole number.",
+    "min": 1
+   }
+  ],
+  "tags": []
+ },
+ {
+  "id": "fps_boost",
+  "name": "FPS Boost",
+  "provider": "",
+  "description": "Increase video frame rate with ByteDance or Topaz",
+  "aspectRatios": [],
+  "roles": [
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "variant",
+    "type": "string",
+    "description": "Frame interpolation provider.",
+    "options": [
+     "bytedance",
+     "topaz"
+    ]
+   },
+   {
+    "name": "fps",
+    "type": "number",
+    "description": "Target frame rate; ByteDance requires at least 24. Whole number.",
+    "min": 16,
+    "max": 120
+   }
+  ],
+  "tags": [
+   "frame-interpolation"
+  ]
+ },
+ {
+  "id": "cinematic_studio_video_3_5",
+  "name": "Cinematic Studio Video 3.5",
+  "provider": "",
+  "description": "",
+  "aspectRatios": [
+   "auto",
+   "21:9",
+   "16:9",
+   "4:3",
+   "1:1",
+   "3:4",
+   "9:16"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "image_references",
+   "video_references",
+   "audio_references"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution of the video.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Total duration of the video in seconds (minimum 4). Whole number.",
+    "default": 15,
+    "min": 4
+   },
+   {
+    "name": "genre",
+    "type": "string",
+    "description": "Cinematic genre hint.",
+    "options": [
+     "auto",
+     "action",
+     "horror",
+     "comedy",
+     "noir",
+     "drama",
+     "epic"
+    ],
+    "default": "auto"
+   },
+   {
+    "name": "generate_audio",
+    "type": "bool",
+    "description": "Generate native audio for the video. Set false for a silent video.",
+    "default": false
+   },
+   {
+    "name": "enhance_prompt",
+    "type": "bool",
+    "description": "Automatically rewrite the prompt for richer detail.",
+    "default": false
+   },
+   {
+    "name": "prompt_language",
+    "type": "string",
+    "description": "Language the prompt is written in.",
+    "options": [
+     "en",
+     "zh"
+    ],
+    "default": "zh"
+   },
+   {
+    "name": "multi_shots",
+    "type": "bool",
+    "description": "Split the video into multiple shots driven by multi_prompt.",
+    "default": false
+   },
+   {
+    "name": "multi_shot_mode",
+    "type": "string",
+    "description": "'auto' lets the model plan shots; 'custom' uses the given multi_prompt.",
+    "options": [
+     "auto",
+     "custom"
+    ],
+    "default": "custom"
+   },
+   {
+    "name": "multi_prompt",
+    "type": "object_array",
+    "description": "Per-shot prompts and durations (max 6) used when multi_shots is enabled. Each item is an object {prompt: string (required), duration: integer}."
+   },
+   {
+    "name": "camera_style",
+    "type": "string",
+    "description": "Camera movement and framing style.",
+    "options": [
+     "classic_static",
+     "silent_machine",
+     "one_take",
+     "epic_scale",
+     "intimate_observer",
+     "impossible_camera",
+     "documentary_snap",
+     "raw_chaos",
+     "dreamy_flow"
+    ]
+   },
+   {
+    "name": "light_scheme",
+    "type": "string",
+    "description": "Lighting scheme for the scene.",
+    "options": [
+     "soft_cross",
+     "contre_jour",
+     "overhead_fall",
+     "window",
+     "practicals",
+     "silhouette"
+    ]
+   },
+   {
+    "name": "color_grading",
+    "type": "string",
+    "description": "Color grading look applied to the video.",
+    "options": [
+     "naturalistic_clean",
+     "bleached_warm",
+     "hyper_neon",
+     "teal_orange_epic",
+     "sodium_decay",
+     "cold_steel",
+     "bleach_bypass",
+     "classic_bw"
+    ]
+   },
+   {
+    "name": "style_prompt",
+    "type": "string",
+    "description": "Free-form description of the visual style. At most 2000 characters."
+   }
+  ],
+  "tags": []
+ },
+ {
+  "id": "marketing_studio_v2_video",
+  "name": "Marketing Studio Video",
+  "provider": "Higgsfield",
+  "description": "Marketing Studio V2 motion and UGC product videos, and the Product Link, Ad Reference and App video tools",
+  "aspectRatios": [
+   "auto",
+   "21:9",
+   "16:9",
+   "4:3",
+   "1:1",
+   "3:4",
+   "9:16"
+  ],
+  "roles": [
+   "input_images",
+   "product_photo",
+   "character_photo",
+   "location_photo",
+   "avatars"
+  ],
+  "params": [
+   {
+    "name": "type",
+    "type": "string",
+    "description": "Video format to generate.",
+    "options": [
+     "2d_motion",
+     "hypermotion",
+     "mixed_media",
+     "saas_motion",
+     "ugc",
+     "video_mode",
+     "ugc_v2",
+     "product_link",
+     "ad_reference",
+     "app_video"
+    ]
+   },
+   {
+    "name": "style_id",
+    "type": "string",
+    "description": "Catalog style id from GET /marketing-studio-v2/catalog (mutually exclusive with preset_id)."
+   },
+   {
+    "name": "preset_id",
+    "type": "string",
+    "description": "Preset id from the preset feed, to recreate that preset (mutually exclusive with style_id). For type=video_mode/ugc_v2 it is a v1 example of a video mode."
+   },
+   {
+    "name": "brand_url",
+    "type": "string",
+    "description": "Only for type=saas_motion: public HTTPS product/brand page to source the creative from. At least 1 character. At most 2083 characters."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (motion types: 5-15). Absent means the selected style/preset/mode decides. Whole number.",
+    "min": 4,
+    "max": 30
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Only for type=video_mode/ugc_v2/product_link/ad_reference/app_video: output resolution. Absent means 720p, or 1080p for type=app_video.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ]
+   },
+   {
+    "name": "generate_audio",
+    "type": "bool",
+    "description": "Only for type=video_mode/ugc_v2: generate native audio.",
+    "default": true
+   },
+   {
+    "name": "product_description",
+    "type": "string",
+    "description": "Only for type=ugc: what the product is. At most 5000 characters."
+   },
+   {
+    "name": "user_context",
+    "type": "string",
+    "description": "Only for type=ugc: free-form brief for the script. At most 5000 characters."
+   },
+   {
+    "name": "delivery_specs",
+    "type": "string",
+    "description": "Only for type=ugc: delivery settings (duration, mode, language, call_to_action, format). Accepts an object {duration: integer, aspect_ratio: auto|21:9|16:9|4:3|1:1|3:4|9:16, mode: talking|silent|facel"
+   },
+   {
+    "name": "mode_id",
+    "type": "string",
+    "description": "Only for type=video_mode/ugc_v2: deprecated name of style_id (id of the UGC preset/mode to run)."
+   },
+   {
+    "name": "product_ids",
+    "type": "string_array",
+    "description": "Only for type=video_mode/ugc_v2: catalog product id (at most one)."
+   },
+   {
+    "name": "medias",
+    "type": "string_array",
+    "description": "Only for type=video_mode/ugc_v2: product images as [{role: \"image\", data: {id, type}}] (max 6)."
+   },
+   {
+    "name": "product_url",
+    "type": "string",
+    "description": "Only for type=product_link: public https product page to scrape into a product (mutually exclusive with product_id). At least 1 character. At most 2083 characters."
+   },
+   {
+    "name": "product_id",
+    "type": "string",
+    "description": "Only for type=product_link (instead of product_url) and type=ad_reference (optional): saved Marketing Studio product id."
+   },
+   {
+    "name": "ad_reference_id",
+    "type": "string",
+    "description": "Only for type=ad_reference: id of an analyzed ad reference (POST /marketing-studio/ad-references). Its concept is the prompt."
+   },
+   {
+    "name": "avatar_id",
+    "type": "string",
+    "description": "Only for type=ad_reference: optional avatar to feature."
+   },
+   {
+    "name": "include_reference_video",
+    "type": "bool",
+    "description": "Only for type=ad_reference: also send the reference ad (2-30 s, from an upload or a generation) to the video model.",
+    "default": false
+   },
+   {
+    "name": "web_product_id",
+    "type": "string",
+    "description": "Only for type=app_video: web product id (POST /marketing-studio/webproducts)."
+   },
+   {
+    "name": "device",
+    "type": "string",
+    "description": "Only for type=app_video: which screenshots to use."
+   },
+   {
+    "name": "batch_size",
+    "type": "number",
+    "description": "Number of videos to generate (1-4). Whole number.",
+    "default": 1,
+    "min": 1,
+    "max": 4
+   },
+   {
+    "name": "folder_id",
+    "type": "string",
+    "description": "Optional folder to place the generated video in."
+   }
+  ],
+  "tags": [
+   "marketing",
+   "ugc",
+   "ads",
+   "product",
+   "motion",
+   "social-media"
+  ]
+ },
+ {
+  "id": "marketing_studio_v2_reference2video",
+  "name": "Marketing Studio Reference Video",
+  "provider": "Higgsfield",
+  "description": "Recreate a reference video with your own character and product",
+  "aspectRatios": [],
+  "roles": [
+   "input_video",
+   "character_image",
+   "product_image"
+  ],
+  "params": [
+   {
+    "name": "folder_id",
+    "type": "string",
+    "description": "Optional folder to place the generated video in."
+   }
+  ],
+  "tags": [
+   "marketing",
+   "ugc",
+   "reference",
+   "video-to-video"
+  ]
+ },
+ {
+  "id": "realtor_studio_video",
+  "name": "Property Studio video",
+  "provider": "Higgsfield",
+  "description": "Property Studio walkthrough and close-up clips, made only in the Property Studio flow; not a general video model",
+  "aspectRatios": [
+   "auto",
+   "21:9",
+   "16:9",
+   "4:3",
+   "1:1",
+   "3:4",
+   "9:16"
+  ],
+  "roles": [
+   "start_image",
+   "end_image",
+   "image_references",
+   "video_references",
+   "audio_references"
+  ],
+  "params": [
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "Generation mode: 't2v' for prompt-only generation, 'omni_reference' for image, video, or audio references, 'video_edit' to edit one reference video (billed by that video's duration; 'duration' and 'as",
+    "options": [
+     "t2v",
+     "omni_reference",
+     "video_edit",
+     "video_extension"
+    ],
+    "default": "t2v"
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "description": "Duration in seconds (4-30). Whole number.",
+    "default": 5,
+    "min": 4,
+    "max": 30
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p",
+     "4k"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "generate_audio",
+    "type": "bool",
+    "description": "Generate audio for the output video.",
+    "default": true
+   },
+   {
+    "name": "bitrate_mode",
+    "type": "string",
+    "description": "'standard' = normal output bitrate; 'high' = higher bitrate output.",
+    "options": [
+     "standard",
+     "high"
+    ],
+    "default": "standard"
+   },
+   {
+    "name": "extension_mode",
+    "type": "string",
+    "description": "Extension direction; required for mode 'video_extension' and not allowed otherwise.",
+    "options": [
+     "backward",
+     "forward"
+    ]
+   },
+   {
+    "name": "draft",
+    "type": "bool",
+    "description": "Generate a 480p draft that can be finalized within seven days.",
+    "default": false
+   },
+   {
+    "name": "draft_job_id",
+    "type": "string",
+    "description": "Completed draft job to finalize at the selected resolution. The final renders the draft's full duration and is billed for it; 'duration' is ignored."
+   }
+  ],
+  "tags": [
+   "text-to-video",
+   "reference",
+   "identity",
+   "audio-reference",
+   "video-reference",
+   "video-edit",
+   "video-extension",
+   "480p",
+   "720p",
+   "1080p"
+  ]
+ },
+ {
+  "id": "videoshop_edit",
+  "name": "Editing Room Edit",
+  "provider": "Higgsfield",
+  "description": "Change what a prompt asks for in one video clip of 0.5 to 30 seconds",
+  "aspectRatios": [],
+  "roles": [
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 480p, 720p, or 1080p.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "selection",
+    "type": "string",
+    "description": "Optional box around what to change, as fractions of the frame from its top left. Without it the prompt alone says where. Accepts an object {x: number (required), y: number (required), w: number (requi"
+   }
+  ],
+  "tags": [
+   "video-edit",
+   "480p",
+   "720p",
+   "1080p"
+  ]
+ },
+ {
+  "id": "videoshop_relight",
+  "name": "Editing Room Relight",
+  "provider": "Higgsfield",
+  "description": "Relight one video clip of 0.5 to 30 seconds by placed lights, words or an image",
+  "aspectRatios": [],
+  "roles": [
+   "video_references",
+   "image_references"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 480p, 720p, or 1080p.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   },
+   {
+    "name": "relight",
+    "type": "string",
+    "description": "Placed lights, as the editor sets them: a catalog preset and 1-4 lights. Accepts an object {preset: string, preset_name: string, lights: array (required), text: string}."
+   },
+   {
+    "name": "keys",
+    "type": "object_array",
+    "description": "Changes of the placed lights over the clip. Only with relight. Each item is an object {t: number (required), blend: number (required), params: object (required)}."
+   },
+   {
+    "name": "nudge",
+    "type": "string",
+    "description": "A quick change to a previous relight, sent as the clip. Not with relight, keys or an image.",
+    "options": [
+     "brighter",
+     "darker",
+     "warmer",
+     "cooler",
+     "stronger",
+     "subtler"
+    ]
+   }
+  ],
+  "tags": [
+   "video-edit",
+   "relight",
+   "480p",
+   "720p",
+   "1080p"
+  ]
+ },
+ {
+  "id": "videoshop_camera_move",
+  "name": "Editing Room Camera Move",
+  "provider": "Higgsfield",
+  "description": "Re-film one video clip of 0.5 to 30 seconds with a camera move or a new angle",
+  "aspectRatios": [],
+  "roles": [
+   "video_references"
+  ],
+  "params": [
+   {
+    "name": "mode",
+    "type": "string",
+    "description": "move: re-film with a camera move (move_id). angles: re-shoot from one fixed camera (angle).",
+    "options": [
+     "move",
+     "angles"
+    ],
+    "default": "move"
+   },
+   {
+    "name": "move_id",
+    "type": "string",
+    "description": "The slug of an Editing Room camera move preset. Required for move. At least 1 character. At most 64 characters."
+   },
+   {
+    "name": "angle",
+    "type": "string",
+    "description": "Where the new camera stands, counted from the clip's camera. Required for angles. Accepts an object {azimuth: integer (required), elevation: integer (required), shot: ws|ms|cu|auto, preset: string, zo"
+   },
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 480p, 720p, or 1080p.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   }
+  ],
+  "tags": [
+   "video-edit",
+   "camera-move",
+   "480p",
+   "720p",
+   "1080p"
+  ]
+ },
+ {
+  "id": "videoshop_genjutsu",
+  "name": "Editing Room Genjutsu",
+  "provider": "Higgsfield",
+  "description": "Swap an object in one video clip of 0.5 to 30 seconds for one from images",
+  "aspectRatios": [],
+  "roles": [
+   "video_references",
+   "image_references"
+  ],
+  "params": [
+   {
+    "name": "resolution",
+    "type": "string",
+    "description": "Output resolution: 480p, 720p, or 1080p.",
+    "options": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "default": "720p"
+   }
+  ],
+  "tags": [
+   "video-edit",
+   "object-replacement",
+   "reference",
+   "480p",
+   "720p",
+   "1080p"
+  ]
+ }
+]

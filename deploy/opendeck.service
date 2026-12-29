@@ -1,0 +1,21 @@
+[Unit]
+Description=OpenDeck
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+User=opendeck
+Group=opendeck
+WorkingDirectory=/opt/opendeck/app
+EnvironmentFile=/etc/opendeck/env
+ExecStart=/usr/bin/node --no-warnings=ExperimentalWarning /opt/opendeck/app/node_modules/tsx/dist/cli.mjs src/server/main.ts
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

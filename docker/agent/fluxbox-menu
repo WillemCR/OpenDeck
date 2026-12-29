@@ -1,0 +1,11 @@
+[begin] (AgentDeck)
+  [exec] (Terminal) {desk-terminal}
+  [exec] (Browser) {desk-browser}
+  [exec] (Files: workspace) {desk-terminal -e bash -lc 'cd ~/workspace && ls -la && exec bash'}
+  [separator]
+  [submenu] (Desktop)
+    [reconfig] (Reload settings)
+    [restart] (Restart window manager)
+  [end]
+  [include] (/etc/X11/fluxbox/fluxbox-menu)
+[end]

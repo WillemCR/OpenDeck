@@ -1,0 +1,8 @@
+# Virtual audio for calls. Chromium plays the other person into "call_out" (recorded from its
+# monitor) and hears "agent_mic", which carries whatever is played into "agent_voice".
+load-module module-native-protocol-unix auth-anonymous=1 socket=/tmp/pulse/native
+load-module module-null-sink sink_name=call_out sink_properties=device.description=Call_Speaker
+load-module module-null-sink sink_name=agent_voice sink_properties=device.description=Agent_Voice
+load-module module-remap-source source_name=agent_mic master=agent_voice.monitor source_properties=device.description=Agent_Mic
+set-default-sink call_out
+set-default-source agent_mic

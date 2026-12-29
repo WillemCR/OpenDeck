@@ -1,0 +1,19 @@
+# Caddy serves OpenDeck over HTTPS with an automatic certificate.
+# Replace opendeck.example.com with your domain (its DNS A record must point at this server),
+# then copy this file to /etc/caddy/Caddyfile and run: systemctl reload caddy
+opendeck.example.com {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	# Storyboards accept large video uploads.
+	request_body /api/storyboards/* {
+		max_size 1100MB
+	}
+	reverse_proxy 127.0.0.1:4910 {
+		flush_interval -1
+	}
+}

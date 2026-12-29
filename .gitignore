@@ -1,0 +1,19 @@
+node_modules/
+dist/
+data/
+*.log
+.DS_Store
+
+# Secrets and local settings never go in the repository
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.db
+
+# Local tool folders
+.claude/
+.codex/
+.vscode/
+.idea/

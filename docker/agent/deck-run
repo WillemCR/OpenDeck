@@ -1,0 +1,24 @@
+#!/bin/bash
+# Usage: deck-run <run-id> <command> [args...]
+# Runs the command in its own process group and records its PID, so the control plane
+# can cancel the whole run (including any tools it started) with: deck-run --cancel <run-id>
+set -uo pipefail
+if [ "${1:-}" = "--cancel" ]; then
+  pid_file="/tmp/deck-runs/${2:?run id}.pid"
+  [ -f "$pid_file" ] || exit 0
+  pid="$(cat "$pid_file")"
+  kill -TERM -- "-$pid" 2>/dev/null || kill -TERM "$pid" 2>/dev/null
+  for _ in 1 2 3 4 5 6 7 8 9 10; do kill -0 "$pid" 2>/dev/null || exit 0; sleep 0.5; done
+  kill -KILL -- "-$pid" 2>/dev/null || kill -KILL "$pid" 2>/dev/null
+  exit 0
+fi
+run_id="${1:?run id}"; shift
+exec 3<&0
+setsid "$@" <&3 &
+child=$!
+echo "$child" > "/tmp/deck-runs/$run_id.pid"
+trap 'kill -TERM -- "-$child" 2>/dev/null' TERM INT
+wait "$child"
+status=$?
+rm -f "/tmp/deck-runs/$run_id.pid"
+exit "$status"

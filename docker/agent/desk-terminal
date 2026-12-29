@@ -1,0 +1,3 @@
+#!/bin/sh
+# A readable terminal for the agent's desktop.
+exec xterm -fa 'Liberation Mono' -fs 12 -bg '#14171c' -fg '#e6e6e6' -cr '#7c9cff' -geometry 120x34 -sl 5000 -title Terminal "$@"

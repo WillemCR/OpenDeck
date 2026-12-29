@@ -1,0 +1,323 @@
+#!/usr/bin/env node
+// WhatsApp calls through WhatsApp Web, on this computer's desktop (display :99) and its virtual audio.
+//   deck-wacall status                      -> is WhatsApp Web linked on this computer?
+//   deck-wacall login [--wait 300]          -> opens WhatsApp Web for a QR scan; waits until linked
+//   deck-wacall connect <phone> [--max 600] [--ring 45]
+//       calls the number and stays on the line: prints {"event":"connected"} / {"event":"ended"} lines,
+//       hangs up on "hangup" from stdin. The conversation itself runs outside (audio via PulseAudio).
+//   deck-wacall call <phone> <say.wav> <out.wav> [--listen 30] [--ring 45]
+//       calls the number, plays say.wav into the call, records the other side into out.wav,
+//       and hangs up after they stop talking (or --listen seconds). Prints one JSON line.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { spawn, execSync } = require('child_process');
+
+const root = execSync('npm root -g').toString().trim();
+const pw = (() => {
+  for (const p of [`${root}/@playwright/mcp/node_modules/playwright-core`, `${root}/@playwright/mcp/node_modules/playwright`, `${root}/playwright-core`])
+    if (fs.existsSync(p)) return require(p);
+  throw new Error('playwright is not installed');
+})();
+
+const HOME = process.env.HOME || '/home/agent';
+const PROFILE = path.join(HOME, '.whatsapp-web');
+const args = process.argv.slice(2);
+const flag = (name, def) => {
+  const i = args.indexOf(name);
+  return i >= 0 ? Number(args[i + 1]) : def;
+};
+const out = (o) => process.stdout.write(`${JSON.stringify(o)}\n`);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function open() {
+  const chrome = fs.readdirSync('/ms-playwright').filter((d) => d.startsWith('chromium-')).map((d) => `/ms-playwright/${d}/chrome-linux/chrome`).find((p) => fs.existsSync(p))
+    || fs.readdirSync('/ms-playwright').filter((d) => d.startsWith('chromium-')).map((d) => `/ms-playwright/${d}/chrome-linux64/chrome`).find((p) => fs.existsSync(p));
+  const context = await pw.chromium.launchPersistentContext(PROFILE, {
+    headless: false,
+    executablePath: chrome,
+    viewport: { width: 1280, height: 860 },
+    env: { ...process.env, DISPLAY: process.env.DISPLAY || ':99', PULSE_SERVER: process.env.PULSE_SERVER || 'unix:/tmp/pulse/native' },
+    permissions: ['microphone', 'notifications'],
+    args: ['--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required', '--no-first-run', '--no-default-browser-check', '--password-store=basic'],
+    ignoreDefaultArgs: ['--mute-audio'],
+  });
+  await context.grantPermissions(['microphone', 'notifications'], { origin: 'https://web.whatsapp.com' }).catch(() => {});
+  const page = context.pages()[0] || (await context.newPage());
+  return { context, page };
+}
+
+/** Linked = the chat list shows. Not linked = the QR code shows. */
+async function linkState(page, timeoutMs) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (await page.locator('#pane-side, [aria-label="Chat list"], [data-testid="chat-list"]').first().isVisible().catch(() => false)) return 'linked';
+    if (await page.locator('canvas[aria-label*="Scan" i], [data-ref] canvas, [data-testid="qrcode"]').first().isVisible().catch(() => false)) return 'qr';
+    await sleep(1000);
+  }
+  return 'unknown';
+}
+
+/** Every page of the browser, newest first: WhatsApp may open the call in its own window. */
+const pages = (context) => [...context.pages()].reverse();
+
+async function find(context, patterns, timeoutMs) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    for (const p of pages(context)) {
+      for (const pattern of patterns) {
+        const loc = p.locator(pattern).first();
+        if (await loc.isVisible().catch(() => false)) return loc;
+      }
+    }
+    await sleep(500);
+  }
+  return null;
+}
+
+const CALL_BUTTON = ['button[aria-label="Voice call" i]', '[role="button"][aria-label*="voice call" i]', '[title*="voice call" i]', 'button:has(span[data-icon*="voice-call"])', 'button:has(span[data-icon*="audio-call"])'];
+const CALL_MENU = ['button[aria-label="Call" i]', '[role="button"][aria-label="Call" i]', 'button:has(span[data-icon="call"])', '[title="Call" i]'];
+const END_BUTTON = ['button[aria-label*="end call" i]', '[role="button"][aria-label*="end call" i]', 'button[aria-label*="hang up" i]', 'button:has(span[data-icon*="end-call"])', '[title*="end call" i]'];
+
+async function callText(context) {
+  const texts = [];
+  for (const p of pages(context)) texts.push(await p.evaluate(() => document.body?.innerText ?? '').catch(() => ''));
+  return texts.join('\n');
+}
+
+/** Records the call speaker as 16 kHz mono, tracking when the other person speaks. */
+function recorder(file) {
+  const parec = spawn('parec', ['-d', 'call_out.monitor', '--raw', '--format=s16le', '--rate=16000', '--channels=1']);
+  const chunks = [];
+  let lastVoice = 0;
+  let heardVoice = false;
+  parec.stdout.on('data', (buf) => {
+    chunks.push(buf);
+    let sum = 0;
+    for (let i = 0; i + 1 < buf.length; i += 2) {
+      const v = buf.readInt16LE(i);
+      sum += v * v;
+    }
+    const rms = Math.sqrt(sum / Math.max(1, buf.length / 2));
+    if (rms > 600) {
+      lastVoice = Date.now();
+      heardVoice = true;
+    }
+  });
+  return {
+    get lastVoice() {
+      return lastVoice;
+    },
+    get heardVoice() {
+      return heardVoice;
+    },
+    stop() {
+      parec.kill('SIGTERM');
+      const pcm = Buffer.concat(chunks);
+      const header = Buffer.alloc(44);
+      header.write('RIFF', 0);
+      header.writeUInt32LE(36 + pcm.length, 4);
+      header.write('WAVEfmt ', 8);
+      header.writeUInt32LE(16, 16);
+      header.writeUInt16LE(1, 20);
+      header.writeUInt16LE(1, 22);
+      header.writeUInt32LE(16000, 24);
+      header.writeUInt32LE(32000, 28);
+      header.writeUInt16LE(2, 32);
+      header.writeUInt16LE(16, 34);
+      header.write('data', 36);
+      header.writeUInt32LE(pcm.length, 40);
+      fs.writeFileSync(file, Buffer.concat([header, pcm]));
+      return pcm.length / 32000;
+    },
+  };
+}
+
+function play(file) {
+  return new Promise((resolve) => {
+    const p = spawn('paplay', ['-d', 'agent_voice', file]);
+    p.on('close', () => resolve());
+    p.on('error', () => resolve());
+  });
+}
+
+async function shot(context, name) {
+  const p = pages(context)[0];
+  if (p) await p.screenshot({ path: `/tmp/wacall-${name}.png` }).catch(() => {});
+}
+
+async function call(phone, sayFile, outFile) {
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 7) return out({ ok: false, error: 'That is not a phone number.' });
+  const listen = flag('--listen', 30) * 1000;
+  const ringFor = flag('--ring', 45) * 1000;
+  const { context, page } = await open();
+  const started = Date.now();
+  try {
+    await page.goto(`https://web.whatsapp.com/send?phone=${digits}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    const state = await linkState(page, 60000);
+    if (state !== 'linked') return out({ ok: false, error: state === 'qr' ? 'WhatsApp Web is not linked on this computer. Link it first (scan the QR code).' : 'WhatsApp Web did not load.' });
+    const composer = await find(context, ['footer [contenteditable="true"]', 'div[aria-label="Type a message"]'], 40000);
+    if (!composer) {
+      await shot(context, 'no-chat');
+      const text = await callText(context);
+      return out({ ok: false, error: /invalid|not on whatsapp/i.test(text) ? 'That number is not on WhatsApp.' : 'Could not open a chat with that number.' });
+    }
+    let button = await find(context, CALL_BUTTON, 4000);
+    if (!button) {
+      const menu = await find(context, CALL_MENU, 4000);
+      if (menu) {
+        await menu.click();
+        button = await find(context, ['[role="menuitem"]:has-text("Voice call")', 'li:has-text("Voice call")', 'button:has-text("Voice call")', ...CALL_BUTTON], 5000);
+      }
+    }
+    if (!button) {
+      await shot(context, 'no-call-button');
+      return out({ ok: false, error: 'This WhatsApp Web account has no call button (calling may not have reached this account yet).' });
+    }
+    await button.click();
+    // Ringing until a call timer (0:05) shows, or the call ends.
+    let connected = false;
+    const ringDeadline = Date.now() + ringFor;
+    while (Date.now() < ringDeadline) {
+      const text = await callText(context);
+      if (/\b\d{1,2}:\d{2}\b/.test(text.split('\n').filter((l) => l.trim().length < 12).join('\n')) && !/ringing|calling/i.test(text.slice(-400))) {
+        connected = true;
+        break;
+      }
+      if (/declined|unavailable|didn.t answer|no answer|busy/i.test(text)) break;
+      await sleep(700);
+    }
+    if (!connected) {
+      await shot(context, 'no-answer');
+      const end = await find(context, END_BUTTON, 2000);
+      if (end) await end.click().catch(() => {});
+      return out({ ok: true, answered: false, ringSeconds: Math.round((Date.now() - started) / 1000) });
+    }
+    const rec = recorder(outFile);
+    await sleep(700);
+    await play(sayFile);
+    const spokeUntil = Date.now();
+    // Listen until they stop talking for 3 s after saying something, they hang up, or time runs out.
+    while (Date.now() - spokeUntil < listen) {
+      await sleep(400);
+      if (rec.heardVoice && rec.lastVoice > spokeUntil && Date.now() - rec.lastVoice > 3000) break;
+      if (!(await find(context, END_BUTTON, 300))) break;
+    }
+    const seconds = rec.stop();
+    const end = await find(context, END_BUTTON, 2000);
+    if (end) await end.click().catch(() => {});
+    return out({ ok: true, answered: true, recordedSeconds: Math.round(seconds), heardVoice: rec.heardVoice });
+  } catch (error) {
+    await shot(context, 'error');
+    return out({ ok: false, error: String(error && error.message ? error.message : error).slice(0, 400) });
+  } finally {
+    await sleep(1000);
+    await context.close().catch(() => {});
+  }
+}
+
+/** Dials and waits for an answer. Returns null when connected, else the result to report. */
+async function dial(context, page, digits, ringFor) {
+  await page.goto(`https://web.whatsapp.com/send?phone=${digits}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  const state = await linkState(page, 60000);
+  if (state !== 'linked') return { ok: false, error: state === 'qr' ? 'WhatsApp Web is not linked on this computer. Link it first (scan the QR code).' : 'WhatsApp Web did not load.' };
+  const composer = await find(context, ['footer [contenteditable="true"]', 'div[aria-label="Type a message"]'], 40000);
+  if (!composer) {
+    await shot(context, 'no-chat');
+    const text = await callText(context);
+    return { ok: false, error: /invalid|not on whatsapp/i.test(text) ? 'That number is not on WhatsApp.' : 'Could not open a chat with that number.' };
+  }
+  let button = await find(context, CALL_BUTTON, 4000);
+  if (!button) {
+    const menu = await find(context, CALL_MENU, 4000);
+    if (menu) {
+      await menu.click();
+      button = await find(context, ['[role="menuitem"]:has-text("Voice call")', 'li:has-text("Voice call")', 'button:has-text("Voice call")', ...CALL_BUTTON], 5000);
+    }
+  }
+  if (!button) {
+    await shot(context, 'no-call-button');
+    return { ok: false, error: 'This WhatsApp Web account has no call button (calling may not have reached this account yet).' };
+  }
+  await button.click();
+  const started = Date.now();
+  const deadline = started + ringFor;
+  while (Date.now() < deadline) {
+    const text = await callText(context);
+    if (/\b\d{1,2}:\d{2}\b/.test(text.split('\n').filter((l) => l.trim().length < 12).join('\n')) && !/ringing|calling/i.test(text.slice(-400))) return null;
+    if (/declined|unavailable|didn.t answer|no answer|busy/i.test(text)) break;
+    await sleep(500);
+  }
+  await shot(context, 'no-answer');
+  const end = await find(context, END_BUTTON, 2000);
+  if (end) await end.click().catch(() => {});
+  return { ok: true, answered: false, ringSeconds: Math.round((Date.now() - started) / 1000) };
+}
+
+/** Stays on an answered call until told to hang up, the other side hangs up, or time runs out. */
+async function connect(phone) {
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 7) return out({ event: 'error', error: 'That is not a phone number.' });
+  const max = flag('--max', 600) * 1000;
+  const { context, page } = await open();
+  let hangup = false;
+  process.stdin.setEncoding('utf8');
+  process.stdin.on('data', (d) => {
+    if (/hangup/.test(d)) hangup = true;
+  });
+  process.stdin.on('end', () => (hangup = true));
+  try {
+    const failed = await dial(context, page, digits, flag('--ring', 45) * 1000);
+    if (failed) return out(failed.ok ? { event: 'unanswered', ringSeconds: failed.ringSeconds } : { event: 'error', error: failed.error });
+    const connectedAt = Date.now();
+    out({ event: 'connected' });
+    let missing = 0;
+    while (!hangup && Date.now() - connectedAt < max) {
+      await sleep(500);
+      // The end-call button disappears when the other side hangs up.
+      missing = (await find(context, END_BUTTON, 200)) ? 0 : missing + 1;
+      if (missing >= 4) return out({ event: 'ended', by: 'them', seconds: Math.round((Date.now() - connectedAt) / 1000) });
+    }
+    const end = await find(context, END_BUTTON, 2000);
+    if (end) await end.click().catch(() => {});
+    return out({ event: 'ended', by: hangup ? 'us' : 'time', seconds: Math.round((Date.now() - connectedAt) / 1000) });
+  } catch (error) {
+    await shot(context, 'error');
+    return out({ event: 'error', error: String(error && error.message ? error.message : error).slice(0, 400) });
+  } finally {
+    await sleep(800);
+    await context.close().catch(() => {});
+  }
+}
+
+async function main() {
+  const [cmd, ...rest] = args;
+  if (cmd === 'status' || cmd === 'login') {
+    const { context, page } = await open();
+    try {
+      await page.goto('https://web.whatsapp.com/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+      let state = await linkState(page, 45000);
+      if (cmd === 'login') {
+        // The QR code shows on this computer's desktop; wait for the scan.
+        const deadline = Date.now() + flag('--wait', 300) * 1000;
+        while (state !== 'linked' && Date.now() < deadline) {
+          await sleep(2000);
+          state = await linkState(page, 3000);
+        }
+      }
+      return out({ linked: state === 'linked', state });
+    } finally {
+      await sleep(cmd === 'login' ? 3000 : 500);
+      await context.close().catch(() => {});
+    }
+  }
+  if (cmd === 'call' && rest.length >= 3) return call(rest[0], rest[1], rest[2]);
+  if (cmd === 'connect' && rest.length >= 1) return connect(rest[0]);
+  out({ ok: false, error: 'usage: deck-wacall status | login | call <phone> <say.wav> <out.wav>' });
+}
+
+main().catch((error) => {
+  out({ ok: false, error: String(error && error.message ? error.message : error).slice(0, 400) });
+  process.exit(1);
+});

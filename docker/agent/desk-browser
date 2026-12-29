@@ -1,0 +1,12 @@
+#!/bin/sh
+# Opens Chromium with the same profile the agent's browser tools use, so sites you sign in to
+# here are signed in for the agent too. If the agent's browser is already open, Chromium opens
+# a new window in it instead of starting a second copy.
+chrome=$(ls -d /ms-playwright/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)
+[ -x "$chrome" ] || { xmessage -center "Chromium is not installed in this computer."; exit 1; }
+# Chromium's own sandbox needs unprivileged user namespaces. Ubuntu 23.10+ hosts (AppArmor) block
+# them inside containers; there the computer's container is the boundary, as it is for the agent's
+# own browser (Playwright runs Chromium without its sandbox), so start it the same way.
+sandbox=""
+unshare --user --map-root-user true 2>/dev/null || sandbox="--no-sandbox --test-type"
+exec "$chrome" $sandbox --user-data-dir="$HOME/.browser-profile" --no-first-run --no-default-browser-check --password-store=basic "$@"
